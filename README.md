@@ -25,6 +25,8 @@ IIoT Smart Parking Management veri seti kullanılmıştır.
 Veri setindeki 1000 kayıt PostgreSQL veritabanına
 aktarılmıştır.
 
+**Veri Seti Kaynağı:** [IIoT Smart Parking Management - Kaggle](https://www.kaggle.com/datasets/datasetengineer/smart-parking-management-dataset)
+
 ## Sistemin Çalışma Mantığı
 
 1. Veri seti incelenir.
