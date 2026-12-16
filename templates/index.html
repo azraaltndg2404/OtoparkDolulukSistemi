@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Otopark Doluluk Tahmin Sistemi</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eef2f7;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .kutu {
+            max-width: 450px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px #cccccc;
+        }
+
+        h1 {
+            color: #1e3a5f;
+            text-align: center;
+            font-size: 25px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #cccccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background-color: #1e3a5f;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .sonuc {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #e8f0fa;
+            text-align: center;
+            border-radius: 8px;
+        }
+
+        .bilgi {
+            color: #666666;
+            font-size: 13px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="kutu">
+    <h1>Otopark Doluluk Tahmin Sistemi</h1>
+
+    <p>Geçmiş üç doluluk oranını yüzde olarak giriniz.</p>
+
+    <form method="POST">
+
+        <label>Son doluluk oranı (%)</label>
+        <input type="number" name="gecmis_1"
+               min="0" max="100" step="0.01" required>
+
+        <label>Bir önceki doluluk oranı (%)</label>
+        <input type="number" name="gecmis_2"
+               min="0" max="100" step="0.01" required>
+
+        <label>İki önceki doluluk oranı (%)</label>
+        <input type="number" name="gecmis_3"
+               min="0" max="100" step="0.01" required>
+
+        <button type="submit">Doluluk Tahmini Yap</button>
+
+    </form>
+
+    {% if sonuc is not none %}
+    <div class="sonuc">
+        {% if sonuc is number %}
+        <h3>Tahmini Doluluk Oranı</h3>
+        <h2>%{{ sonuc }}</h2>
+        {% else %}
+        <p>{{ sonuc }}</p>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    <p class="bilgi">
+        Python | PostgreSQL | Makine Öğrenmesi
+    </p>
+
+    <p class="bilgi">
+        Tahmin deneysel olup kesin sonuç ifade etmez.
+    </p>
+</div>
+
+</body>
+</html>
